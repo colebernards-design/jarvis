@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jarvis</title>
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<meta name="application-name" content="Jarvis">
+<meta name="theme-color" content="#03070d">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root{color-scheme:dark}
+  html,body{margin:0;height:100%;background:#03070d;color:#d9f6ff;font:16px/1.5 system-ui,-apple-system,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));text-align:center;box-sizing:border-box}
+  img{width:132px;height:132px;border-radius:30px;box-shadow:0 0 40px rgba(0,229,255,.35)}
+  h1{margin:0;font-size:22px;letter-spacing:.3em;color:#00e5ff}
+  p{margin:0;max-width:340px;color:#9fb9c8}
+  ol{margin:0;padding-left:20px;text-align:left;max-width:320px;color:#d9f6ff}
+  a.go{display:inline-block;margin-top:6px;padding:14px 22px;border:1px solid #00e5ff;color:#00e5ff;text-decoration:none;border-radius:10px;letter-spacing:.15em;font-weight:600}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="apple-touch-icon.png" alt="">
+  <h1>JARVIS</h1>
+  <p id="going">Opening Fund Ops…</p>
+  <div id="setup" hidden>
+    <p style="margin-bottom:12px">Save this page to your Home Screen to get the Jarvis icon:</p>
+    <ol>
+      <li>Tap <b>Share</b> in the address bar.</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+    </ol>
+    <p style="margin-top:12px">After that, tapping the icon opens your dashboard directly.</p>
+  </div>
+  <a class="go" id="go" href="https://claude.ai/artifact/FRk8TJ9iS4hzzkefU1xsH9">Open Fund Ops</a>
+</main>
+<script>
+(function(){
+  var DEST = "https://claude.ai/artifact/FRk8TJ9iS4hzzkefU1xsH9";
+  var KEY = "jarvis-launcher-setup-seen";
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  // First visit, or #setup in the address: stay here so the page can be added to the Home Screen.
+  if (!seen || location.hash === "#setup") {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    document.getElementById("going").hidden = true;
+    document.getElementById("setup").hidden = false;
+    return;
+  }
+  // Every later open (from the Home Screen icon): go straight to the dashboard.
+  location.replace(DEST);
+})();
+</script>
+</body>
+</html>
